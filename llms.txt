@@ -1,0 +1,18 @@
+# zugzip
+
+> Packs Lichess game files (PGN) into about a quarter of the published .zst size and gives back exactly the same text. Rust library and command.
+
+- `zugzip pack FILE.pgn[.zst] [-o OUT] [-t THREADS] [-b MB] [--no-check] [-f] [-q]` writes FILE.pgn.zug
+- `zugzip unpack FILE.pgn.zug [-o OUT] [-t THREADS] [-f] [-q]` writes FILE.pgn
+- `zugzip test FILE.pgn.zug` checks a file without saving
+- `-` as FILE or OUT is standard input or output; messages go to stderr
+- Exit codes: 0 success, 1 failure with the reason on stderr, 2 wrong arguments
+- Slow: about 200,000 games per minute on 6 cores, half of that when packing with the default check
+- Unpack gives .pgn text, not the original .zst bytes
+- Other PGN comes back identical too, but packs much worse
+
+## Docs
+
+- [README](README.md)
+- [Skill](skills/zugzip/SKILL.md)
+- [Working on the code](AGENTS.md)
