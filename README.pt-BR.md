@@ -51,11 +51,12 @@ cerca de 7 GB e levaria de 7 a 8 horas para restaurar e 18 para compactar.
 
 ## Instalar
 
-Há programas para Windows, Linux e macOS nas [versões publicadas](https://github.com/LeonardoPizzoquero/zugzip/releases). Com Rust 1.88 ou mais novo:
-
 ```sh
-cargo install --git https://github.com/LeonardoPizzoquero/zugzip
+pip install zugzip          # ou: uvx zugzip pack partidas.pgn.zst
 ```
+
+As [versões publicadas](https://github.com/LeonardoPizzoquero/zugzip/releases) têm o programa sozinho, sem Python, para Windows, Linux e
+macOS. Com Rust 1.88 ou mais novo: `cargo install --git https://github.com/LeonardoPizzoquero/zugzip`.
 
 ## Usar
 
@@ -67,6 +68,22 @@ zugzip unpack partidas.pgn.zug -o - | grep "Queen's Gambit"
 ```
 
 O `pack` restaura cada bloco e compara antes de seguir; `--no-check` pula isso e leva metade do tempo. `zugzip --help` lista o resto.
+
+No Python, um arquivo compactado abre como um arquivo de texto, sem salvar o texto. Funciona com o
+[python-chess](https://python-chess.readthedocs.io):
+
+```python
+import chess.pgn
+import zugzip
+
+zugzip.pack_file("partidas.pgn.zst")  # partidas.pgn.zug
+
+with zugzip.open("partidas.pgn.zug") as arquivo:
+    while partida := chess.pgn.read_game(arquivo):
+        print(partida.headers["Opening"])
+```
+
+`unpack_file` salva o texto, e `pack` e `unpack` trabalham com bytes na memória. Trabalhos longos podem avisar com `progress=`.
 
 Como biblioteca Rust:
 

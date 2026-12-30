@@ -6,15 +6,17 @@ To **use** zugzip as a tool, read [`llms.txt`](llms.txt) and the [skill](skills/
 ## Project in one paragraph
 
 zugzip packs Lichess game files (PGN) by guessing every value before coding it, and gives back exactly the same text. It is a Rust
-library with a command.
+library with a command and Python bindings.
 
 ## Checks (all must pass before a commit)
 
 | Command | What it checks |
 |---|---|
 | `cargo fmt --all --check` | formatting |
-| `cargo clippy --all-targets -- -D warnings` | lint |
+| `cargo clippy --workspace --all-targets -- -D warnings` | lint |
 | `cargo test --release` | tests, with made-up games; without `--release` they are slow |
+| `pip install -e ".[dev]"` then `pytest` | Python tests; install again after a change in Rust |
+| `ruff check . && ruff format --check . && mypy` | Python lint, formatting, types |
 
 On Windows, set `CARGO_TARGET_DIR` to a short path if the linker cannot open a file.
 
@@ -34,6 +36,7 @@ On Windows, set `CARGO_TARGET_DIR` to a short path if the linker cannot open a f
 | `src/mix.rs` | guesses everything else |
 | `src/coder.rs`, `src/float.rs` | range coder; `exp` and `ln` that are the same on every machine |
 | `src/cli.rs` | the command |
+| `python/` | bindings, Python API and their tests |
 | `tests/files.rs` | whole files |
 | `benchmarks/exam.py` | repeats the table of the README; downloads 30 MB |
 

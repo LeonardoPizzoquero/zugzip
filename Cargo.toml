@@ -1,24 +1,38 @@
-[package]
-name = "zugzip"
-version = "0.1.0"
+[workspace]
+members = ["python"]
+
+[workspace.package]
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.88"
-description = "Packs Lichess game files into about a quarter of the published size, and gives back exactly the same text"
 authors = ["Leonardo Pizzoquero"]
 license = "MIT"
 repository = "https://github.com/LeonardoPizzoquero/zugzip"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[package]
+name = "zugzip"
+description = "Packs Lichess game files into about a quarter of the published size, and gives back exactly the same text"
 keywords = ["chess", "pgn", "lichess", "compression", "archive"]
 categories = ["compression", "command-line-utilities"]
 include = ["src/**", "tests/**", "Cargo.toml", "README.md", "LICENSE"]
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
 
 [dependencies]
 cozy-chess = "0.3.4"
 crc32fast = "1.5"
 ruzstd = "0.9"
 
-[lints.rust]
-unsafe_code = "forbid"
-missing_docs = "warn"
+[lints]
+workspace = true
 
 [profile.release]
 codegen-units = 1

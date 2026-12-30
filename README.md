@@ -51,11 +51,12 @@ would take about 7 GB, 7 to 8 hours to unpack and 18 to pack.
 
 ## Install
 
-Programs for Windows, Linux and macOS are in the [releases](https://github.com/LeonardoPizzoquero/zugzip/releases). With Rust 1.88 or newer:
-
 ```sh
-cargo install --git https://github.com/LeonardoPizzoquero/zugzip
+pip install zugzip          # or: uvx zugzip pack games.pgn.zst
 ```
+
+The [releases](https://github.com/LeonardoPizzoquero/zugzip/releases) have the program alone, without Python, for Windows, Linux and
+macOS. With Rust 1.88 or newer: `cargo install --git https://github.com/LeonardoPizzoquero/zugzip`.
 
 ## Use
 
@@ -68,6 +69,22 @@ zugzip unpack games.pgn.zug -o - | grep "Queen's Gambit"
 
 `pack` unpacks every block and compares it before going on; `--no-check` skips that and takes half of the time. `zugzip --help` lists
 the rest.
+
+From Python, a packed file opens like a text file, without saving the text. It works with
+[python-chess](https://python-chess.readthedocs.io):
+
+```python
+import chess.pgn
+import zugzip
+
+zugzip.pack_file("games.pgn.zst")  # games.pgn.zug
+
+with zugzip.open("games.pgn.zug") as file:
+    while game := chess.pgn.read_game(file):
+        print(game.headers["Opening"])
+```
+
+`unpack_file` saves the text, and `pack` and `unpack` work on bytes in memory. Long jobs can report with `progress=`.
 
 As a Rust library:
 

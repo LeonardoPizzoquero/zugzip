@@ -1,0 +1,64 @@
+[project]
+name = "zugzip"
+dynamic = ["version"]
+description = "Packs Lichess game files into about a quarter of the published size, and gives back exactly the same text."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+keywords = ["chess", "pgn", "lichess", "compression", "python-chess"]
+authors = [{ name = "Leonardo Pizzoquero" }]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Rust",
+  "Topic :: Games/Entertainment :: Board Games",
+  "Topic :: System :: Archiving :: Compression",
+  "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.8", "mypy>=1.13", "chess>=1.11"]
+
+[project.urls]
+Homepage = "https://github.com/LeonardoPizzoquero/zugzip"
+Repository = "https://github.com/LeonardoPizzoquero/zugzip"
+Issues = "https://github.com/LeonardoPizzoquero/zugzip/issues"
+
+[project.scripts]
+zugzip = "zugzip.cli:main"
+
+[build-system]
+requires = ["maturin>=1.9,<2"]
+build-backend = "maturin"
+
+[tool.maturin]
+manifest-path = "python/Cargo.toml"
+python-source = "python"
+module-name = "zugzip._zugzip"
+strip = true
+
+[tool.pytest.ini_options]
+testpaths = ["python/tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+src = ["python"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "N", "B", "UP", "SIM", "C4", "PT", "RUF", "PL"]
+ignore = ["PLR2004"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["PLR2004"]
+
+[tool.mypy]
+python_version = "3.11"
+files = ["python/zugzip"]
+strict = true
+warn_unreachable = true
