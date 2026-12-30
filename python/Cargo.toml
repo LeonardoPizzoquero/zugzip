@@ -1,0 +1,22 @@
+[package]
+name = "zugzip-python"
+description = "Python bindings of zugzip"
+publish = false
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lib]
+name = "_zugzip"
+crate-type = ["cdylib"]
+doc = false
+
+[dependencies]
+zugzip = { path = ".." }
+pyo3 = { version = "0.29", features = ["abi3-py311"] }
+
+[lints]
+workspace = true
